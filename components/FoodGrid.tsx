@@ -1,7 +1,7 @@
 import { FoodCard } from "@/components/FoodCard";
-import type { FoodItem } from "@/lib/mock-data";
+import type { MenuItemDTO } from "@/types/api";
 
-export function FoodGrid({ foods }: { foods: FoodItem[] }) {
+export function FoodGrid({ foods }: { foods: MenuItemDTO[] }) {
   return (
     <section aria-label="Food items" className="pb-6">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">

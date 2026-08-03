@@ -4,15 +4,15 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { BadgeCheck, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
+import type { MenuItemDTO } from "@/types/api";
 
 import { useCartStore } from "@/stores/cart-store";
-import type { FoodItem } from "@/lib/mock-data";
 
 function formatPrice(price: number) {
   return `ETB ${price.toLocaleString("en-US")}`;
 }
 
-export function FoodCard({ food }: { food: FoodItem }) {
+export function FoodCard({ food }: { food: MenuItemDTO }) {
   const addItem = useCartStore((state) => state.addItem);
 
   const handleAddItem = () => {
@@ -30,7 +30,7 @@ export function FoodCard({ food }: { food: FoodItem }) {
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-[#f3eadf]">
         <Image
-          src={food.image}
+          src={food.image ?? "https://placehold.co/600x400?text=No+Image"}
           alt={food.name}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

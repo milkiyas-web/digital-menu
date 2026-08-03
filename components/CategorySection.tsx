@@ -13,9 +13,15 @@ import {
   Sparkles,
   UtensilsCrossed,
 } from "lucide-react";
+// import { categoryIconMap } from "@/lib/icon-map";
+
+
 
 import { CategoryChip } from "@/components/CategoryChip";
-import { categories } from "@/lib/mock-data";
+import { getCategories } from "@/lib/api/categories";
+
+//import { categories } from "@/lib/mock-data";
+const categories = await getCategories(); // Fetch categories from the API
 
 const iconMap = {
   utensils: UtensilsCrossed,
@@ -31,14 +37,15 @@ const iconMap = {
 } as const;
 
 export function CategorySection() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
   return (
     <section aria-label="Menu categories" className="space-y-4">
       <div className="flex flex-wrap gap-3">
         {categories.map((category) => {
-          const icon = iconMap[category.icon];
-
+          // const icon = iconMap[category.icon];
+          const icon = category.icon ? iconMap[category.icon] : UtensilsCrossed;
+          console.log(`Rendering category: ${category.name} with icon: ${category.icon}`);
           return (
             <CategoryChip
               key={category.id}

@@ -7,9 +7,15 @@ import { Hero } from "@/components/Hero";
 import { PageFade } from "@/components/PageFade";
 import { SearchBar } from "@/components/SearchBar";
 import { SortBar } from "@/components/SortBar";
-import { foods, restaurant } from "@/lib/mock-data";
 
-export default function Home() {
+import { getRestaurant } from "@/lib/api/restaurant";
+import { getMenu } from "@/lib/api/menu";
+
+export default async function Home() {
+  const restaurant = await getRestaurant();
+  const { items: foods } = await getMenu();
+  console.log("foods", foods);
+
   return (
     <PageFade>
       <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(244,161,0,0.12),_rgba(255,248,242,0)_32%),linear-gradient(180deg,#fffaf5_0%,#fff8f2_24%,#fff8f2_100%)] text-[#1b1b1b]">

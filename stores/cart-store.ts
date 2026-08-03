@@ -1,8 +1,8 @@
 import { create } from "zustand";
 
-import type { FoodItem } from "@/lib/mock-data";
+import { MenuItemDTO } from "@/types/api";
 
-export type CartItem = FoodItem & {
+export type CartItem = MenuItemDTO & {
   quantity: number;
 };
 
@@ -15,7 +15,7 @@ type CartState = {
   items: CartItem[];
   totalItems: number;
   totalPrice: number;
-  addItem: (item: FoodItem) => void;
+  addItem: (item: MenuItemDTO) => void;
   removeItem: (itemId: number) => void;
   increaseQuantity: (itemId: number) => void;
   decreaseQuantity: (itemId: number) => void;
